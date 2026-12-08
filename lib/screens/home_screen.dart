@@ -1,0 +1,31 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/exams_data.dart';
+import '../models/exam.dart';
+import '../widgets/exam_card.dart';
+import '../widgets/exam_count_badge.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Exam> sortedExams = [...exams]
+      ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: const Text('Распоред за испити - 235026'),
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(12),
+        itemCount: sortedExams.length,
+        itemBuilder: (context, index) {
+          return ExamCard(exam: sortedExams[index]);
+        },
+      ),
+      bottomNavigationBar: ExamCountBadge(count: sortedExams.length),
+    );
+  }
+}
