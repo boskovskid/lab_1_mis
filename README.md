@@ -32,12 +32,6 @@ lib/
     └── exam_info_card.dart       # детали за испитот
 ```
 
-## Screenshots
-
-| Почетен екран | Иден испит | Поминат испит |
-|---|---|---|
-| ![Почетен екран](screenshots/home.png) | ![Иден испит](screenshots/details_upcoming.png) | ![Поминат испит](screenshots/details_past.png) |
-
 ## Стартување
 
 ```
